@@ -30,6 +30,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .chip{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
 .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:30px 0 14px}
+.group{margin:0 0 28px}.grouphead{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}.grouphead h3{margin:0;font-size:21px}.count{color:var(--muted);font-weight:650}.grouphead .sp{flex:1}.acct{font-weight:750;font-size:17px}.user{color:var(--muted);font-size:14px;word-break:break-all}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);transition:.15s;position:relative}
 .card:hover{transform:translateY(-2px)}.card.drag{opacity:.45;outline:2px dashed var(--muted)}
@@ -96,7 +97,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:34px 20px;l
 </section>
 
 <div class="toolbar">
-<div class="search">⌕<input id="search" placeholder="Search websites, categories…"></div>
+<div class="search">⌕<input id="search" placeholder="Search website, account label, email, username…"></div>
 <button class="btn" id="catBtn">+ Category</button>
 <button class="btn" id="exportBtn">Export</button>
 <label class="btn" style="display:inline-block">Import<input id="importFile" type="file" accept=".json,application/json" hidden></label>
@@ -106,12 +107,12 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:34px 20px;l
 
 <h2 class="sec" id="quickTitle" hidden>Quick access</h2>
 <div class="grid" id="quick"></div>
-<h2 class="sec">My websites</h2>
-<div class="grid" id="grid"></div>
+<h2 class="sec">My accounts by website</h2>
+<div id="grid"></div>
 <div class="empty" id="empty" hidden><b>No website yet</b>Add your first website, or tap a suggestion:
 <div class="suggest" id="suggest"></div></div>
 
-<div class="note"><b>Honest and safe:</b> “Add Website Manually” only saves a beautiful shortcut card. It does <b>not</b> connect that account. “Connect an Account” opens the service’s official login page; only mark it connected after you log in there yourself. No third-party password, cookie or token is collected or stored. Your list is saved in this browser only — use Export for backup or to move to your phone. A free static website has no server database, so there is no cloud OmniAI account; your local profile + PIN protects this browser copy.</div>
+<div class="note"><b>Honest and safe:</b> “Add Website Manually” only saves a beautiful shortcut card. It does <b>not</b> connect that account. Unlimited accounts per website are allowed and grouped by website. “Connect an Account” opens the service’s official login page; only mark it connected after you log in there yourself. No third-party password, cookie or token is collected or stored. Your list is saved in this browser only — use Export for backup or to move to your phone. A free static website has no server database, so there is no cloud OmniAI account; your local profile + PIN protects this browser copy.</div>
 </main>
 <footer>OmniAI · One website. All my websites and accounts.<br>Public code, private data — your list never leaves this browser unless you export it.</footer>
 <div class="toast" id="toast"></div>
@@ -126,11 +127,13 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:34px 20px;l
 <div id="svcList"></div>
 <div class="row"><button class="btn" data-close>Done</button></div></div></dialog>
 
-<dialog id="formDlg"><div class="dlg"><h2 id="formTitle">Add Website</h2><p class="sub">Logo is fetched automatically from the website when possible.</p>
+<dialog id="formDlg"><div class="dlg"><h2 id="formTitle">Add Website</h2><p class="sub">Same website can be added unlimited times. Each account is saved separately and never overwrites another. Logo is fetched automatically. Never write a password here.</p>
 <label>Website name *</label><input class="field" id="fName" placeholder="Muse AI">
 <label>Website URL *</label><input class="field" id="fUrl" placeholder="https://…">
+<label>Account label *</label><input class="field" id="fLabel" placeholder="Personal Account / Work Account / Account 1">
+<label>Email or username (optional, no password)</label><input class="field" id="fUser" placeholder="name@example.com or @username" autocomplete="off">
 <label>Category</label><select class="field" id="fCat"></select>
-<label>Description (optional)</label><textarea class="field" id="fDesc" rows="2" placeholder="What do I use this for?"></textarea>
+<label>Account information / description (optional)</label><textarea class="field" id="fDesc" rows="2" placeholder="What do I use this for?"></textarea>
 <div class="row"><button class="btn primary" id="saveBtn">Save website</button><button class="btn" data-close>Cancel</button></div></div></dialog>
 
 <dialog id="catDlg"><div class="dlg"><h2>New Category</h2><p class="sub">Examples: AI, Video, Social, Work, Students, Personal.</p>
@@ -151,7 +154,7 @@ const SERVICES=[
 {name:'YouTube',url:'https://youtube.com',cat:'Video'},{name:'Instagram',url:'https://instagram.com',cat:'Social'},
 {name:'Facebook',url:'https://facebook.com',cat:'Social'},{name:'GitHub',url:'https://github.com',cat:'Work'},
 {name:'Gmail',url:'https://mail.google.com',cat:'Work'},{name:'Google Drive',url:'https://drive.google.com',cat:'Work'}];
-let S=load(),filter='All',editId=null,dragId=null;
+let S=load();S.sites.forEach((a,i)=>{if(!a.label)a.label='Account '+(S.sites.filter(x=>x.name===a.name).indexOf(a)+1);if(a.username===undefined)a.username=''});let filter='All',editId=null,dragId=null;
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.sites))return d}catch(e){}
  return{sites:[],cats:['AI','Video','Social','Work','Personal'],profile:{name:'',pinHash:''},theme:'light'}}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
@@ -167,14 +170,15 @@ function card(a){
  return`<article class="card" draggable="true" data-id="${a.id}">
  <button class="star ${a.fav?'on':''}" data-act="fav" title="Favorite">${a.fav?'★':'☆'}</button>
  <div class="top"><div class="fav"><img src="${favicon(a.url)}" alt="" onerror="this.parentNode.textContent='${esc((a.name||'?')[0].toUpperCase())}'"></div>
- <div><h3>${esc(a.name)}</h3><div class="url">${esc(host(a.url))}</div></div></div>
+ <div><h3>${esc(a.label||a.name)}</h3><div class="url">${esc(a.name)} · ${esc(host(a.url))}</div>${a.username?`<div class="user">${esc(a.username)}</div>`:''}</div></div>
  ${a.desc?`<p class="desc">${esc(a.desc)}</p>`:''}
  <div class="tags"><span class="tag">${esc(a.cat||'Personal')}</span>
  ${a.connected?'<span class="tag good">● Marked connected</span>':'<span class="tag warn">Shortcut only</span>'}</div>
  <div class="actions"><a class="open" href="${esc(a.url)}" target="_blank" rel="noopener">Open Website ↗</a>
+ <button class="btn small" data-act="another">+ Add Another Account</button>
  <button class="btn small" data-act="edit">Edit</button>
  ${a.connected?'<button class="btn small" data-act="disconnect">Disconnect</button>':''}
- <button class="btn small danger" data-act="del">Delete</button></div></article>`}
+ <button class="btn small danger" data-act="del">Remove</button></div></article>`}
 function render(){
  applyTheme();
  $('hello').innerHTML=S.profile.name?`Hello, ${esc(S.profile.name.split(' ')[0])}.<br>All my websites. One place.`:'All my websites.<br>One place.';
@@ -184,7 +188,9 @@ function render(){
  $('chips').innerHTML=cats.map(c=>`<button class="chip ${filter===c?'on':''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
  const q=$('search').value.toLowerCase();
  let list=S.sites.filter(a=>(filter==='All'||(filter==='★ Favorites'?a.fav:a.cat===filter))&&JSON.stringify(a).toLowerCase().includes(q));
- $('grid').innerHTML=list.map(card).join('');
+ const groups={};list.forEach(a=>{const k=a.name.toLowerCase();(groups[k]=groups[k]||{name:a.name,url:a.url,items:[]}).items.push(a)});
+ $('grid').innerHTML=Object.values(groups).map(g=>`<section class="group"><div class="grouphead"><div class="fav"><img src="${favicon(g.url)}" alt="" onerror="this.parentNode.textContent='${esc(g.name[0].toUpperCase())}'"></div><h3>${esc(g.name)}</h3><span class="count">(${g.items.length} account${g.items.length===1?'':'s'})</span><div class="sp"></div><button class="btn small primary" data-another="${esc(g.items[0].id)}">+ Add Another Account</button></div><div class="grid">${g.items.map(card).join('')}</div></section>`).join('');
+ document.querySelectorAll('[data-another]').forEach(b=>b.onclick=()=>openAnother(b.dataset.another));
  $('empty').hidden=S.sites.length!==0;
  const quick=[...S.sites].sort((a,b)=>(b.fav-a.fav)||(b.created-a.created)).slice(0,4);
  $('quickTitle').hidden=!quick.length;$('quick').innerHTML=quick.map(card).join('');
@@ -204,28 +210,29 @@ function bindCards(){
 }
 function act(kind,id){const a=S.sites.find(x=>x.id===id);if(!a)return;
  if(kind==='fav'){a.fav=!a.fav;save();render()}
- if(kind==='del'&&confirm('Delete “'+a.name+'” card? The real account is not deleted.')){S.sites=S.sites.filter(x=>x.id!==id);save();render();toast('Card deleted')}
+ if(kind==='del'&&confirm('Remove “'+(a.label||a.name)+'” account card? Only this account is removed. The real account is not deleted.')){S.sites=S.sites.filter(x=>x.id!==id);save();render();toast('Card deleted')}
  if(kind==='disconnect'){a.connected=false;save();render();toast(a.name+' marked disconnected here')}
- if(kind==='edit')openForm(a)}
-function addSite(name,url,cat,desc,connected){
- if(S.sites.some(a=>a.url===url&&a.name.toLowerCase()===name.toLowerCase())){toast(name+' is already added');return null}
- const a={id:Date.now()+''+Math.random().toString(16).slice(2,7),name,url,cat,desc:desc||'',fav:false,connected:!!connected,created:Date.now()};
- S.sites.unshift(a);if(cat&&!S.cats.includes(cat))S.cats.push(cat);save();render();toast(name+' added');return a}
-function openForm(a){editId=a?a.id:null;$('formTitle').textContent=a?'Edit Website':'Add Website Manually';
- $('fName').value=a?a.name:'';$('fUrl').value=a?a.url:'';$('fDesc').value=a?a.desc||'':'';
+ if(kind==='edit')openForm(a);if(kind==='another')openAnother(id)}
+function nextLabel(name){const n=S.sites.filter(a=>a.name.toLowerCase()===name.toLowerCase()).length+1;return'Account '+n}
+function addSite(name,url,cat,desc,connected,label,username){
+ const a={id:Date.now()+''+Math.random().toString(16).slice(2,7),name,url,cat,desc:desc||'',label:(label||'').trim()||nextLabel(name),username:(username||'').trim(),fav:false,connected:!!connected,created:Date.now()};
+ S.sites.unshift(a);if(cat&&!S.cats.includes(cat))S.cats.push(cat);save();render();toast(name+' — '+a.label+' added');return a}
+function openAnother(id){const a=S.sites.find(x=>x.id===id);if(!a)return;openForm(null);
+ $('formTitle').textContent='Add Another '+a.name+' Account';$('fName').value=a.name;$('fUrl').value=a.url;
+ $('fLabel').value=nextLabel(a.name);$('fUser').value='';$('fDesc').value='';
+ $('fCat').innerHTML=S.cats.map(c=>`<option ${a.cat===c?'selected':''}>${esc(c)}</option>`).join('')}
+function openForm(a){editId=a?a.id:null;$('formTitle').textContent=a?'Edit Account':'Add Website Manually';
+ $('fName').value=a?a.name:'';$('fUrl').value=a?a.url:'';$('fLabel').value=a?a.label||'':'';$('fUser').value=a?a.username||'':'';$('fDesc').value=a?a.desc||'':'';
  $('fCat').innerHTML=S.cats.map(c=>`<option ${a&&a.cat===c?'selected':''}>${esc(c)}</option>`).join('');
  $('formDlg').showModal()}
 function renderServices(){
- $('svcList').innerHTML=SERVICES.map((s,i)=>{const ex=S.sites.find(a=>a.url===normUrl(s.url));
+ $('svcList').innerHTML=SERVICES.map((s,i)=>{const items=S.sites.filter(a=>a.name.toLowerCase()===s.name.toLowerCase());const conn=items.filter(a=>a.connected).length;
   return`<div class="svc"><div class="fav"><img src="${favicon(s.url)}" alt="" onerror="this.parentNode.textContent='${esc(s.name[0])}'"></div>
-  <div><b>${esc(s.name)}</b><span>${ex&&ex.connected?'● Marked connected':ex?'Added as shortcut':'Not added'}</span></div><div class="sp"></div>
+  <div><b>${esc(s.name)} (${items.length} account${items.length===1?'':'s'})</b><span>${conn} marked connected · unlimited accounts allowed</span></div><div class="sp"></div>
   <a class="btn small" href="${esc(s.url)}" target="_blank" rel="noopener" style="text-decoration:none">Official login ↗</a>
-  ${ex&&ex.connected?`<button class="btn small danger" data-disc="${i}">Disconnect</button>`:`<button class="btn small primary" data-mark="${i}">Mark connected</button>`}</div>`}).join('');
+  <button class="btn small primary" data-mark="${i}">+ Add connected account</button></div>`}).join('');
  document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const s=SERVICES[+b.dataset.mark];
-  let ex=S.sites.find(a=>a.url===normUrl(s.url));if(ex){ex.connected=true;save();render()}else addSite(s.name,normUrl(s.url),s.cat,'',true);
-  renderServices();toast(s.name+' marked connected')});
- document.querySelectorAll('[data-disc]').forEach(b=>b.onclick=()=>{const s=SERVICES[+b.dataset.disc];
-  const ex=S.sites.find(a=>a.url===normUrl(s.url));if(ex){ex.connected=false;save();render()}renderServices();toast(s.name+' disconnected here')});
+  const a=addSite(s.name,normUrl(s.url),s.cat,'',true);renderServices();toast(s.name+' — '+a.label+' marked connected')});
 }
 $('addBtn').onclick=()=>$('addDlg').showModal();
 $('optManual').onclick=()=>{$('addDlg').close();openForm(null)};
@@ -233,8 +240,9 @@ $('optConnect').onclick=()=>{$('addDlg').close();renderServices();$('connectDlg'
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('saveBtn').onclick=()=>{const name=$('fName').value.trim(),url=normUrl($('fUrl').value);
  if(!name||!url){alert('Write website name and a correct URL');return}
- if(editId){const a=S.sites.find(x=>x.id===editId);Object.assign(a,{name,url,cat:$('fCat').value,desc:$('fDesc').value.trim()});save();render();toast('Saved')}
- else addSite(name,url,$('fCat').value,$('fDesc').value.trim(),false);
+ const label=$('fLabel').value.trim()||nextLabel(name),username=$('fUser').value.trim();
+ if(editId){const a=S.sites.find(x=>x.id===editId);Object.assign(a,{name,url,cat:$('fCat').value,desc:$('fDesc').value.trim(),label,username});save();render();toast('Account saved')}
+ else addSite(name,url,$('fCat').value,$('fDesc').value.trim(),false,label,username);
  $('formDlg').close()};
 $('catBtn').onclick=()=>$('catDlg').showModal();
 $('catSave').onclick=()=>{const c=$('catName').value.trim();if(!c)return;

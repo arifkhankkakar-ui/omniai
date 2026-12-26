@@ -21,3 +21,6 @@ One website. All my websites and accounts. Simple access. Beautiful organization
 
 ## Use
 Open the live link, tap **+ Add Account**, add your websites, tap **Open Website** to use each one.
+
+## Multiple accounts per website
+Unlimited accounts per website (e.g. Muse AI Account 1/2/3). Accounts are grouped by website with a count, each with its own label, email/username (no password), information, favorite, and connection status. Use “+ Add Another Account” on a group or card. Adding never overwrites an existing account.
