@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OmniAI — All my websites. One place.</title>
+<meta name="description" content="One website. All my websites and accounts. Simple access. Beautiful organization.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='white' stroke-width='7'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfbfc;--surface:#fff;--text:#111318;--muted:#6b7280;--border:#e7e8ec;--soft:#f3f4f6;--accent:#111318;--on-accent:#fff;--good:#067647;--goodbg:#ecfdf3;--warnbg:#fffaeb;--warn:#b54708;--danger:#b42318;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.12);--r:18px}
+[data-theme=dark]{--bg:#0b0c0e;--surface:#14161a;--text:#f5f6f8;--muted:#9aa1ad;--border:#262a31;--soft:#1c1f24;--accent:#f5f6f8;--on-accent:#111318;--goodbg:#0b2e1f;--warnbg:#33240a;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 90px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em;font-size:20px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:19px}
+.nav .sp{flex:1}.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:18px}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font-weight:650;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.danger{color:var(--danger)}.btn.small{padding:8px 12px;font-size:14px;border-radius:10px}
+.hero{padding:44px 0 8px}.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.035em;margin:0 0 12px}
+.hero p{color:var(--muted);font-size:18px;margin:0;max-width:640px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.stat b{font-size:30px;letter-spacing:-.03em;display:block}.stat span{color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 14px;align-items:center}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:0 14px}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);padding:13px 0;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);transition:.15s;position:relative}
+.card:hover{transform:translateY(-2px)}.card.drag{opacity:.45;outline:2px dashed var(--muted)}
+.card .top{display:flex;gap:13px;align-items:center}
+.fav{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;overflow:hidden;flex:none;font-weight:800;font-size:20px}
+.fav img{width:30px;height:30px;object-fit:contain}
+.card h3{margin:0;font-size:18px;letter-spacing:-.015em;word-break:break-word}
+.url{color:var(--muted);font-size:13px;word-break:break-all;margin-top:2px}
+.desc{color:var(--muted);font-size:14px;line-height:1.5;margin:12px 0 0;min-height:0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.tag{font-size:12px;font-weight:650;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.good{background:var(--goodbg);color:var(--good)}.tag.warn{background:var(--warnbg);color:var(--warn)}
+.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.actions .open{flex:1;text-align:center;text-decoration:none;background:var(--accent);color:var(--on-accent);padding:11px 14px;border-radius:11px;font-weight:700}
+.star{position:absolute;top:12px;right:12px;border:0;background:transparent;font-size:21px;color:var(--muted);padding:6px}.star.on{color:#f5a623}
+.empty{border:1.5px dashed var(--border);border-radius:var(--r);padding:44px 22px;text-align:center;color:var(--muted);background:var(--surface)}
+.empty b{color:var(--text);font-size:20px;display:block;margin-bottom:8px}
+.suggest{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.55;margin-top:26px}
+dialog{border:1px solid var(--border);border-radius:22px;background:var(--surface);color:var(--text);width:min(580px,94vw);padding:0;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,10,12,.5);backdrop-filter:blur(3px)}
+.dlg{padding:26px}.dlg h2{margin:0 0 6px;letter-spacing:-.02em}.dlg .sub{color:var(--muted);margin:0 0 18px;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:16px;padding:18px;margin:10px 0}
+.opt:hover{border-color:var(--muted)}.opt b{font-size:17px}.opt p{color:var(--muted);margin:5px 0 0;line-height:1.5;font-size:14.5px}
+label{display:block;font-weight:650;font-size:14px;margin:16px 0 7px}
+.field{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:16px;outline:none}
+.field:focus{border-color:var(--muted)}
+.row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.row .primary{flex:1}
+.svc{display:flex;align-items:center;gap:13px;border:1px solid var(--border);border-radius:15px;padding:13px 15px;margin:9px 0}
+.svc .fav{width:42px;height:42px;border-radius:12px}.svc b{display:block}.svc span{color:var(--muted);font-size:13px}
+.svc .sp{flex:1}
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;place-items:center;padding:20px}
+.lockcard{width:min(400px,100%);background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:34px 28px;text-align:center;box-shadow:var(--shadow)}
+.lockcard h1{margin:14px 0 6px;letter-spacing:-.03em}.lockcard p{color:var(--muted);line-height:1.55}
+.pin{letter-spacing:.5em;text-align:center;font-size:22px}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:34px 20px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--accent);color:var(--on-accent);padding:13px 20px;border-radius:13px;font-weight:650;z-index:60;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding-top:28px}.nav{padding:12px 14px}.wrap{padding:0 14px 80px}.grid{grid-template-columns:1fr}.btn.add{flex:1;padding:14px}.toolbar .btn{padding:13px 15px}}
+</style></head><body>
+<div id="lock"><div class="lockcard">
+<div class="mark" style="margin:0 auto;width:52px;height:52px;border-radius:15px;font-size:27px">◎</div>
+<h1>OmniAI</h1><p id="lockText">Enter your PIN to open your dashboard.</p>
+<input id="pinInput" class="field pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+<div class="row"><button class="btn primary" id="unlockBtn">Unlock</button></div>
+<p style="font-size:13px">PIN is saved only in this browser. It is not a server account.</p>
+</div></div>
+
+<header><div class="nav">
+<div class="logo"><span class="mark">◎</span>OmniAI</div><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" title="Light / dark">◐</button>
+<button class="iconbtn" id="lockBtn" title="Lock">🔒</button>
+<button class="btn primary add" id="addBtn">+ Add Account</button>
+</div></header>
+
+<main class="wrap">
+<section class="hero"><h1 id="hello">All my websites.<br>One place.</h1>
+<p>Simple access. Beautiful organization. Nothing unnecessary. Open the original website and log in there — OmniAI never asks for your other passwords.</p></section>
+
+<section class="stats">
+<div class="stat"><b id="stTotal">0</b><span>Total accounts</span></div>
+<div class="stat"><b id="stFav">0</b><span>Favorites</span></div>
+<div class="stat"><b id="stCat">0</b><span>Categories</span></div>
+<div class="stat"><b id="stConn">0</b><span>Marked connected</span></div>
+</section>
+
+<div class="toolbar">
+<div class="search">⌕<input id="search" placeholder="Search websites, categories…"></div>
+<button class="btn" id="catBtn">+ Category</button>
+<button class="btn" id="exportBtn">Export</button>
+<label class="btn" style="display:inline-block">Import<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+<button class="btn" id="profileBtn">Profile &amp; PIN</button>
+</div>
+<div class="chips" id="chips"></div>
+
+<h2 class="sec" id="quickTitle" hidden>Quick access</h2>
+<div class="grid" id="quick"></div>
+<h2 class="sec">My websites</h2>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden><b>No website yet</b>Add your first website, or tap a suggestion:
+<div class="suggest" id="suggest"></div></div>
+
+<div class="note"><b>Honest and safe:</b> “Add Website Manually” only saves a beautiful shortcut card. It does <b>not</b> connect that account. “Connect an Account” opens the service’s official login page; only mark it connected after you log in there yourself. No third-party password, cookie or token is collected or stored. Your list is saved in this browser only — use Export for backup or to move to your phone. A free static website has no server database, so there is no cloud OmniAI account; your local profile + PIN protects this browser copy.</div>
+</main>
+<footer>OmniAI · One website. All my websites and accounts.<br>Public code, private data — your list never leaves this browser unless you export it.</footer>
+<div class="toast" id="toast"></div>
+
+<dialog id="addDlg"><div class="dlg"><h2>Add Account</h2><p class="sub">Choose one way. Both are safe. Neither asks for another website’s password.</p>
+<button class="opt" id="optConnect"><b>🔗 Connect an Account</b><p>Pick a supported service and open its official login page. Then mark it connected here. Disconnect any time.</p></button>
+<button class="opt" id="optManual"><b>＋ Add Website Manually</b><p>Add any website — Muse AI, ChatGPT, Gemini, Claude, YouTube, Instagram, Facebook, or anything else.</p></button>
+<div class="row"><button class="btn" data-close>Cancel</button></div></div></dialog>
+
+<dialog id="connectDlg"><div class="dlg"><h2>Connect an Account</h2>
+<p class="sub">Tap <b>Official login</b>, log in on that website yourself, come back and tap <b>Mark connected</b>. OmniAI cannot see or store that login. This is a status mark only, not a real OAuth token, because a static site has no server to hold OAuth secrets safely.</p>
+<div id="svcList"></div>
+<div class="row"><button class="btn" data-close>Done</button></div></div></dialog>
+
+<dialog id="formDlg"><div class="dlg"><h2 id="formTitle">Add Website</h2><p class="sub">Logo is fetched automatically from the website when possible.</p>
+<label>Website name *</label><input class="field" id="fName" placeholder="Muse AI">
+<label>Website URL *</label><input class="field" id="fUrl" placeholder="https://…">
+<label>Category</label><select class="field" id="fCat"></select>
+<label>Description (optional)</label><textarea class="field" id="fDesc" rows="2" placeholder="What do I use this for?"></textarea>
+<div class="row"><button class="btn primary" id="saveBtn">Save website</button><button class="btn" data-close>Cancel</button></div></div></dialog>
+
+<dialog id="catDlg"><div class="dlg"><h2>New Category</h2><p class="sub">Examples: AI, Video, Social, Work, Students, Personal.</p>
+<label>Category name</label><input class="field" id="catName" placeholder="AI">
+<div class="row"><button class="btn primary" id="catSave">Create category</button><button class="btn" data-close>Cancel</button></div></div></dialog>
+
+<dialog id="profileDlg"><div class="dlg"><h2>Profile &amp; PIN</h2>
+<p class="sub">This is your local OmniAI profile in this browser. There is no server database on free static hosting, so this does not sync by itself. Export to move your list.</p>
+<label>Your name</label><input class="field" id="pName" placeholder="Arif Khan">
+<label>New PIN (4–8 numbers, leave empty to keep)</label><input class="field pin" id="pPin" type="password" inputmode="numeric" placeholder="••••">
+<div class="row"><button class="btn primary" id="profileSave">Save profile</button><button class="btn danger" id="pinRemove">Remove PIN</button><button class="btn" data-close>Cancel</button></div></div></dialog>
+
+<script>
+const KEY='omniai_v1';
+const SERVICES=[
+{name:'Muse AI',url:'https://muse.ai',cat:'AI'},{name:'ChatGPT',url:'https://chatgpt.com',cat:'AI'},
+{name:'Gemini',url:'https://gemini.google.com',cat:'AI'},{name:'Claude',url:'https://claude.ai',cat:'AI'},
+{name:'YouTube',url:'https://youtube.com',cat:'Video'},{name:'Instagram',url:'https://instagram.com',cat:'Social'},
+{name:'Facebook',url:'https://facebook.com',cat:'Social'},{name:'GitHub',url:'https://github.com',cat:'Work'},
+{name:'Gmail',url:'https://mail.google.com',cat:'Work'},{name:'Google Drive',url:'https://drive.google.com',cat:'Work'}];
+let S=load(),filter='All',editId=null,dragId=null;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.sites))return d}catch(e){}
+ return{sites:[],cats:['AI','Video','Social','Work','Personal'],profile:{name:'',pinHash:''},theme:'light'}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function esc(s){return(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normUrl(u){u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{return new URL(u).href}catch(e){return''}}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}}
+function favicon(u){return'https://www.google.com/s2/favicons?domain='+encodeURIComponent(host(u))+'&sz=64'}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+async function hashPin(pin){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('omniai:'+pin));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of pin)h=(h*31+c.charCodeAt(0))>>>0;return'fallback-'+h}}
+const $=id=>document.getElementById(id);
+function applyTheme(){document.documentElement.dataset.theme=S.theme;$('themeBtn').textContent=S.theme==='dark'?'○':'◐'}
+function card(a){
+ return`<article class="card" draggable="true" data-id="${a.id}">
+ <button class="star ${a.fav?'on':''}" data-act="fav" title="Favorite">${a.fav?'★':'☆'}</button>
+ <div class="top"><div class="fav"><img src="${favicon(a.url)}" alt="" onerror="this.parentNode.textContent='${esc((a.name||'?')[0].toUpperCase())}'"></div>
+ <div><h3>${esc(a.name)}</h3><div class="url">${esc(host(a.url))}</div></div></div>
+ ${a.desc?`<p class="desc">${esc(a.desc)}</p>`:''}
+ <div class="tags"><span class="tag">${esc(a.cat||'Personal')}</span>
+ ${a.connected?'<span class="tag good">● Marked connected</span>':'<span class="tag warn">Shortcut only</span>'}</div>
+ <div class="actions"><a class="open" href="${esc(a.url)}" target="_blank" rel="noopener">Open Website ↗</a>
+ <button class="btn small" data-act="edit">Edit</button>
+ ${a.connected?'<button class="btn small" data-act="disconnect">Disconnect</button>':''}
+ <button class="btn small danger" data-act="del">Delete</button></div></article>`}
+function render(){
+ applyTheme();
+ $('hello').innerHTML=S.profile.name?`Hello, ${esc(S.profile.name.split(' ')[0])}.<br>All my websites. One place.`:'All my websites.<br>One place.';
+ $('stTotal').textContent=S.sites.length;$('stFav').textContent=S.sites.filter(a=>a.fav).length;
+ $('stCat').textContent=new Set(S.sites.map(a=>a.cat)).size;$('stConn').textContent=S.sites.filter(a=>a.connected).length;
+ const cats=['All','★ Favorites',...S.cats];
+ $('chips').innerHTML=cats.map(c=>`<button class="chip ${filter===c?'on':''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
+ const q=$('search').value.toLowerCase();
+ let list=S.sites.filter(a=>(filter==='All'||(filter==='★ Favorites'?a.fav:a.cat===filter))&&JSON.stringify(a).toLowerCase().includes(q));
+ $('grid').innerHTML=list.map(card).join('');
+ $('empty').hidden=S.sites.length!==0;
+ const quick=[...S.sites].sort((a,b)=>(b.fav-a.fav)||(b.created-a.created)).slice(0,4);
+ $('quickTitle').hidden=!quick.length;$('quick').innerHTML=quick.map(card).join('');
+ $('suggest').innerHTML=SERVICES.slice(0,7).map((s,i)=>`<button class="btn small" data-suggest="${i}">+ ${esc(s.name)}</button>`).join('');
+ bindCards();
+}
+function bindCards(){
+ document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+ document.querySelectorAll('[data-suggest]').forEach(b=>b.onclick=()=>{const s=SERVICES[+b.dataset.suggest];addSite(s.name,s.url,s.cat,'',false)});
+ document.querySelectorAll('.card').forEach(el=>{
+  el.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act,el.dataset.id));
+  el.ondragstart=()=>{dragId=el.dataset.id;el.classList.add('drag')};
+  el.ondragend=()=>el.classList.remove('drag');
+  el.ondragover=e=>e.preventDefault();
+  el.ondrop=e=>{e.preventDefault();const from=S.sites.findIndex(a=>a.id===dragId),to=S.sites.findIndex(a=>a.id===el.dataset.id);
+   if(from<0||to<0||from===to)return;const[m]=S.sites.splice(from,1);S.sites.splice(to,0,m);save();render();toast('Order saved')}});
+}
+function act(kind,id){const a=S.sites.find(x=>x.id===id);if(!a)return;
+ if(kind==='fav'){a.fav=!a.fav;save();render()}
+ if(kind==='del'&&confirm('Delete “'+a.name+'” card? The real account is not deleted.')){S.sites=S.sites.filter(x=>x.id!==id);save();render();toast('Card deleted')}
+ if(kind==='disconnect'){a.connected=false;save();render();toast(a.name+' marked disconnected here')}
+ if(kind==='edit')openForm(a)}
+function addSite(name,url,cat,desc,connected){
+ if(S.sites.some(a=>a.url===url&&a.name.toLowerCase()===name.toLowerCase())){toast(name+' is already added');return null}
+ const a={id:Date.now()+''+Math.random().toString(16).slice(2,7),name,url,cat,desc:desc||'',fav:false,connected:!!connected,created:Date.now()};
+ S.sites.unshift(a);if(cat&&!S.cats.includes(cat))S.cats.push(cat);save();render();toast(name+' added');return a}
+function openForm(a){editId=a?a.id:null;$('formTitle').textContent=a?'Edit Website':'Add Website Manually';
+ $('fName').value=a?a.name:'';$('fUrl').value=a?a.url:'';$('fDesc').value=a?a.desc||'':'';
+ $('fCat').innerHTML=S.cats.map(c=>`<option ${a&&a.cat===c?'selected':''}>${esc(c)}</option>`).join('');
+ $('formDlg').showModal()}
+function renderServices(){
+ $('svcList').innerHTML=SERVICES.map((s,i)=>{const ex=S.sites.find(a=>a.url===normUrl(s.url));
+  return`<div class="svc"><div class="fav"><img src="${favicon(s.url)}" alt="" onerror="this.parentNode.textContent='${esc(s.name[0])}'"></div>
+  <div><b>${esc(s.name)}</b><span>${ex&&ex.connected?'● Marked connected':ex?'Added as shortcut':'Not added'}</span></div><div class="sp"></div>
+  <a class="btn small" href="${esc(s.url)}" target="_blank" rel="noopener" style="text-decoration:none">Official login ↗</a>
+  ${ex&&ex.connected?`<button class="btn small danger" data-disc="${i}">Disconnect</button>`:`<button class="btn small primary" data-mark="${i}">Mark connected</button>`}</div>`}).join('');
+ document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const s=SERVICES[+b.dataset.mark];
+  let ex=S.sites.find(a=>a.url===normUrl(s.url));if(ex){ex.connected=true;save();render()}else addSite(s.name,normUrl(s.url),s.cat,'',true);
+  renderServices();toast(s.name+' marked connected')});
+ document.querySelectorAll('[data-disc]').forEach(b=>b.onclick=()=>{const s=SERVICES[+b.dataset.disc];
+  const ex=S.sites.find(a=>a.url===normUrl(s.url));if(ex){ex.connected=false;save();render()}renderServices();toast(s.name+' disconnected here')});
+}
+$('addBtn').onclick=()=>$('addDlg').showModal();
+$('optManual').onclick=()=>{$('addDlg').close();openForm(null)};
+$('optConnect').onclick=()=>{$('addDlg').close();renderServices();$('connectDlg').showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('saveBtn').onclick=()=>{const name=$('fName').value.trim(),url=normUrl($('fUrl').value);
+ if(!name||!url){alert('Write website name and a correct URL');return}
+ if(editId){const a=S.sites.find(x=>x.id===editId);Object.assign(a,{name,url,cat:$('fCat').value,desc:$('fDesc').value.trim()});save();render();toast('Saved')}
+ else addSite(name,url,$('fCat').value,$('fDesc').value.trim(),false);
+ $('formDlg').close()};
+$('catBtn').onclick=()=>$('catDlg').showModal();
+$('catSave').onclick=()=>{const c=$('catName').value.trim();if(!c)return;
+ if(!S.cats.includes(c))S.cats.push(c);save();filter=c;render();$('catDlg').close();$('catName').value='';toast('Category created')};
+$('search').oninput=render;
+$('themeBtn').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';save();render()};
+$('exportBtn').onclick=()=>{const b=new Blob([JSON.stringify({app:'OmniAI',version:1,sites:S.sites,cats:S.cats,profile:{name:S.profile.name}},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='omniai-backup.json';a.click();toast('Backup downloaded. PIN is not in the file.')};
+$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);
+ if(!Array.isArray(d.sites))throw 0;S.sites=d.sites;S.cats=Array.isArray(d.cats)?d.cats:S.cats;
+ if(d.profile&&d.profile.name)S.profile.name=d.profile.name;save();render();toast('Import done: '+d.sites.length+' websites')}).catch(()=>alert('Wrong backup file'));e.target.value=''};
+$('profileBtn').onclick=()=>{$('pName').value=S.profile.name;$('pPin').value='';$('profileDlg').showModal()};
+$('profileSave').onclick=async()=>{S.profile.name=$('pName').value.trim();const pin=$('pPin').value.trim();
+ if(pin){if(!/^\d{4,8}$/.test(pin)){alert('PIN must be 4 to 8 numbers');return}S.profile.pinHash=await hashPin(pin)}
+ save();render();$('profileDlg').close();toast('Profile saved in this browser')};
+$('pinRemove').onclick=()=>{S.profile.pinHash='';save();$('profileDlg').close();toast('PIN removed')};
+function lock(){$('lock').style.display='grid';$('pinInput').value='';setTimeout(()=>$('pinInput').focus(),50)}
+$('lockBtn').onclick=()=>{if(S.profile.pinHash)lock();else{$('profileBtn').click();toast('Set a PIN first')}};
+async function unlock(){if(!S.profile.pinHash){$('lock').style.display='none';return}
+ if(await hashPin($('pinInput').value.trim())===S.profile.pinHash)$('lock').style.display='none';
+ else{$('lockText').textContent='Wrong PIN. Try again.';$('pinInput').value=''}}
+$('unlockBtn').onclick=unlock;
+$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+render();if(S.profile.pinHash)lock();
+</script></body></html>
